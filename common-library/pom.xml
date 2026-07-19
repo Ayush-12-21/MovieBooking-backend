@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.movieticket</groupId>
+        <artifactId>movie-ticket-booking</artifactId>
+        <version>1.0.0</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>common-library</artifactId>
+    <packaging>jar</packaging>
+    <name>common-library</name>
+    <description>Shared DTOs, exceptions, JWT utilities and event contracts used across all microservices</description>
+
+    <dependencies>
+        <!--
+            common-library must stay servlet/reactive-agnostic: it's shared by
+            servlet-based services (auth/movie/booking/payment/notification)
+            AND the reactive api-gateway (Spring Cloud Gateway / WebFlux).
+            Pulling in spring-boot-starter-web here would transitively leak
+            Spring MVC onto api-gateway's classpath, which Spring Cloud
+            Gateway refuses to start alongside. All this module actually
+            uses is the @JsonInclude annotation on ApiResponse/ErrorResponse,
+            so depend on plain jackson-annotations instead.
+        -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-annotations</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-api</artifactId>
+            <version>${jjwt.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-impl</artifactId>
+            <version>${jjwt.version}</version>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-jackson</artifactId>
+            <version>${jjwt.version}</version>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+    </dependencies>
+</project>
